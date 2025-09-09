@@ -1,11 +1,11 @@
 #include "vECU.h"
-#include "CPU.h" // We'll create this next
+#include "CPU.h"
 #include "Memory.h"
 #include "GPIO.h"
 #include "CAN_Interface.h"
 #include "Ethernet_Interface.h"
 
-SC_CTOR(vECU) {
+vECU::vECU(sc_core::sc_module_name name) : sc_core::sc_module(name) {
     // 1. Instantiate the sub-modules
     cpu = new CPU("cpu");
     memory = new Memory("memory", 0x1000); // 4KB memory
@@ -18,5 +18,3 @@ SC_CTOR(vECU) {
     // For now, let's connect the CPU to the main bus
     // cpu_socket.bind(bus->target_socket);
 }
-
-// You can add other member functions for the vECU module here if needed

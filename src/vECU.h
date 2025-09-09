@@ -25,10 +25,7 @@ public:
     CAN_Interface* can_if;
     Ethernet_Interface* eth_if;
 
-    SC_CTOR(vECU) {
-        // Here we will instantiate and connect the sub-modules
-        // The implementation will be in the .cpp file
-    }
+    SC_CTOR(vECU);
 };
 
 #endif // VECU_H

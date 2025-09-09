@@ -1,4 +1,5 @@
 #include "vECU.h"
+#include <systemc.h>
 
 int sc_main(int argc, char* argv[]) {
     vECU my_vecu("my_vecu");

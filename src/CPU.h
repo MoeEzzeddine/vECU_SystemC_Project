@@ -3,18 +3,19 @@
 
 #include <systemc>
 #include <tlm>
-#include <tlm_utils/simple_initiator_socket.h>
 
-SC_MODULE(CPU) : sc_core::sc_module {
+SC_MODULE(CPU) {
 public:
-    tlm_utils::simple_initiator_socket<CPU> initiator_socket;
+    // Sockets for communication (we can add these later)
+    // tlm_utils::simple_initiator_socket<CPU> initiator_socket;
+    
+    // The CPU thread function
+    void run();
 
     SC_CTOR(CPU) {
+        // Register the run method as a SystemC thread
         SC_THREAD(run);
     }
-
-private:
-    void run();
 };
 
 #endif // CPU_H
