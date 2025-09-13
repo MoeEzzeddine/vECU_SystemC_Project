@@ -5,6 +5,7 @@
 #include <tlm>
 #include <tlm_utils/simple_initiator_socket.h>
 #include <tlm_utils/simple_target_socket.h>
+#include "Bus.h"
 
 // Forward declarations for sub-modules
 class CPU;
@@ -16,16 +17,19 @@ class Ethernet_Interface;
 SC_MODULE(vECU) {
 public:
     // Sockets for communication
-    tlm_utils::simple_initiator_socket<vECU> cpu_socket;
+    //tlm_utils::simple_initiator_socket<vECU> cpu_socket;
     
     // Sub-modules
     CPU* cpu;
+    Bus* bus;
     Memory* memory;
     GPIO* gpio;
     CAN_Interface* can_if;
     Ethernet_Interface* eth_if;
 
-    SC_CTOR(vECU);
+    // The constructor is now a standard function declaration,
+    // as its definition is in the .cpp file.
+    vECU(sc_core::sc_module_name name);
 };
 
 #endif // VECU_H

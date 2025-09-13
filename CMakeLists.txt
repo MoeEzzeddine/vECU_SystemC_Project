@@ -24,6 +24,7 @@ add_executable(vECU_project
     src/GPIO.cpp
     src/CAN_Interface.cpp
     src/Ethernet_Interface.cpp
+    src/Bus.cpp
 )
 
 # Link to SystemC libraries

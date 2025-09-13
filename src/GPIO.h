@@ -12,7 +12,6 @@ public:
     virtual void b_transport(tlm::tlm_generic_payload& trans, sc_core::sc_time& delay);
 
     SC_CTOR(GPIO) {
-        // Correct binding: use register_b_transport
         target_socket.register_b_transport(this, &GPIO::b_transport);
     }
 };
